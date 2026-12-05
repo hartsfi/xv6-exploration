@@ -13,6 +13,9 @@
 #if PIPESIZE < 1
 #error "LAB_PIPE_SIZE must be positive"
 #endif
+#if (PIPESIZE & (PIPESIZE - 1)) != 0
+#error "LAB_PIPE_SIZE must be a power of two for counter wraparound"
+#endif
 
 struct pipe {
   struct spinlock lock;
