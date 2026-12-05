@@ -1,9 +1,10 @@
 // appenddemo: checks how independent opens of one file share writes.
 //
-//   appenddemo baseline   ordinary opens: each descriptor keeps its own
-//                         offset, so two independent writers overwrite.
+//   appenddemo baseline   O_APPEND requests on the original kernel:
+//                         the flag is ignored and writers overwrite.
 //   appenddemo append     O_APPEND opens: every write lands at the current
 //                         end of the file, even with several processes.
+//   appenddemo plain      ordinary opens must still overwrite on either build.
 //
 // Prints "PASS <mode>" and exits 0, or prints FAIL lines and exits 1.
 
@@ -112,7 +113,7 @@ offsets(void)
 
 // Several processes each open the file on their own and append records.
 void
-concurrent(void)
+concurrent(int append)
 {
   static char data[NCHILD * NREC * RECSZ + RECSZ];
   int count[NCHILD], last[NCHILD];
@@ -153,8 +154,9 @@ concurrent(void)
   n = readall(data, sizeof(data));
   printf("%d writers x %d records x %d bytes -> file has %d bytes\n",
          NCHILD, NREC, RECSZ, filesize());
-  check(n == NCHILD * NREC * RECSZ, "concurrent file size");
-  check(filesize() == NCHILD * NREC * RECSZ, "concurrent fstat size");
+  int expected = (append ? NCHILD : 1) * NREC * RECSZ;
+  check(n == expected, "concurrent file size");
+  check(filesize() == expected, "concurrent fstat size");
 
   for (i = 0; i < NCHILD; i++) {
     count[i] = 0;
@@ -173,14 +175,16 @@ concurrent(void)
     for (j = 4; j < RECSZ - 1; j++)
       if (r[j] != r[0])
         ok = 0;
-    if (seq != last[who] + 1)
+    if ((append && seq != last[who] + 1) ||
+        (!append && seq != i / RECSZ))
       ok = 0;
     last[who] = seq;
     count[who]++;
   }
   check(ok, "records intact and in order per writer");
-  for (i = 0; i < NCHILD; i++)
-    check(count[i] == NREC, "records counted per writer");
+  if (append)
+    for (i = 0; i < NCHILD; i++)
+      check(count[i] == NREC, "records counted per writer");
 }
 
 // O_APPEND has no meaning for a device such as the console.
@@ -197,18 +201,24 @@ int
 main(int argc, char *argv[])
 {
   if (argc == 2 && strcmp(argv[1], "baseline") == 0) {
-    two_writers(0, "bbbbcccc");
+    // Pass the SAME flag and run the SAME writers as the modified test.
+    two_writers(O_APPEND, "bbbbcccc");
+    concurrent(0);
     if (failures == 0)
       printf("PASS baseline\n");
   } else if (argc == 2 && strcmp(argv[1], "append") == 0) {
     two_writers(O_APPEND, "aaaabbbbcccc");
     offsets();
-    concurrent();
+    concurrent(1);
     device();
     if (failures == 0)
       printf("PASS append\n");
+  } else if (argc == 2 && strcmp(argv[1], "plain") == 0) {
+    two_writers(0, "bbbbcccc");
+    if (failures == 0)
+      printf("PASS plain\n");
   } else {
-    printf("usage: appenddemo baseline|append\n");
+    printf("usage: appenddemo baseline|append|plain\n");
     exit(1);
   }
   unlink(FILE);
