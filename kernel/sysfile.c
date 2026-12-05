@@ -365,6 +365,16 @@ sys_open(void)
     return -1;
   }
 
+#if LAB_APPEND
+  // O_APPEND only makes sense for regular files; a console device has no
+  // end of file to seek to, so reject the request instead of ignoring it.
+  if ((omode & O_APPEND) && ip->type == T_DEVICE) {
+    iunlockput(ip);
+    end_op();
+    return -1;
+  }
+#endif
+
   if ((f = filealloc()) == 0 || (fd = fdalloc(f)) < 0) {
     if (f)
       fileclose(f);
@@ -383,6 +393,10 @@ sys_open(void)
   f->ip = ip;
   f->readable = !(omode & O_WRONLY);
   f->writable = (omode & O_WRONLY) || (omode & O_RDWR);
+#if LAB_APPEND
+  // Set on every successful open so a reused struct file starts clean.
+  f->append = (omode & O_APPEND) != 0;
+#endif
 
   if ((omode & O_TRUNC) && ip->type == T_FILE) {
     itrunc(ip);

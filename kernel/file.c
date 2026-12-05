@@ -35,6 +35,10 @@ filealloc(void)
   for (f = ftable.file; f < ftable.file + NFILE; f++) {
     if (f->ref == 0) {
       f->ref = 1;
+#if LAB_APPEND
+      // Table slots are reused, so never inherit an old O_APPEND setting.
+      f->append = 0;
+#endif
       release(&ftable.lock);
       return f;
     }
@@ -151,6 +155,13 @@ filewrite(struct file *f, uint64 addr, int n)
     // the maximum log transaction size, including
     // i-node, indirect block, allocation blocks,
     // and 2 blocks of slop for non-aligned writes.
+#if LAB_APPEND
+    // O_APPEND: each chunk re-reads the file size while holding the inode
+    // lock, so the "find the end" and "write there" steps cannot be split
+    // by another writer.  One write() of at most max bytes is therefore
+    // atomic, but a larger write() becomes several chunks and another
+    // appender may land between them (multi-chunk writes are NOT atomic).
+#endif
     int max = ((MAXOPBLOCKS - 1 - 1 - 2) / 2) * BSIZE;
     int i = 0;
     while (i < n) {
@@ -160,6 +171,10 @@ filewrite(struct file *f, uint64 addr, int n)
 
       begin_op();
       ilock(f->ip);
+#if LAB_APPEND
+      if (f->append)
+        f->off = f->ip->size;
+#endif
       if ((r = writei(f->ip, 1, addr + i, f->off, n1)) > 0)
         f->off += r;
       iunlock(f->ip);
