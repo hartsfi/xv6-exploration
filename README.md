@@ -8,14 +8,14 @@ The starting source is MIT's [xv6-riscv](https://github.com/mit-pdos/xv6-riscv),
 
 ## Videos
 
-Each linked recording is five minutes long. They are screen recordings of source-code walkthroughs with AI-generated narration and replayed output from actual QEMU runs. They do not use my voice, and the displayed console output is labeled as captured output rather than a live terminal.
+I am recording and narrating the four demonstrations myself. Links will be added here after the recordings are uploaded.
 
-1. [CPU scheduling: a longer Round Robin slice](videos/01-scheduling.mp4)
-2. [Memory management: grow the heap on demand](videos/02-memory.mp4)
-3. [Process communication: a larger bounded pipe](videos/03-pipes.mp4)
-4. [File systems: append under the inode lock](videos/04-append.mp4)
-
-If GitHub does not play an MP4 inline, open its file page and choose **View raw** or download it. The videos are included in this repository rather than hosted on YouTube.
+| Topic | Recording |
+|---|---|
+| CPU scheduling: a longer Round Robin slice | Pending |
+| Memory management: grow the heap on demand | Pending |
+| Process communication: a larger bounded pipe | Pending |
+| File systems: append under the inode lock | Pending |
 
 ## Build and run
 
@@ -138,4 +138,4 @@ Individual build switches are `-DLAB_QUANTUM=4`, `-DLAB_LAZY_HEAP=1`, `-DLAB_PIP
 
 ## AI use
 
-AI helped generate and modify the code, execute tests, write explanations, and produce the narrated recordings. The explanations distinguish existing xv6 mechanisms from project changes, and the results come from executed tests rather than invented examples. The local lecture slides were used to select and connect the topics; the slides themselves are not redistributed here.
+AI assisted with the code changes, testing, and written explanations. I am recording and narrating the demonstration videos myself. The explanations distinguish existing xv6 mechanisms from project changes, and the results come from executed tests. The local lecture slides were used to select and connect the topics; the slides themselves are not redistributed here.
