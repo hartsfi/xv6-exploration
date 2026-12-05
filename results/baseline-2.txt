@@ -1,0 +1,27 @@
+
+xv6 kernel is booting
+
+init: starting sh
+$ schedemo 1
+worker=0 cpu_ticks=12 timer_preemptions=12 expected_quantum=1
+worker=1 cpu_ticks=12 timer_preemptions=12 expected_quantum=1
+PASS scheduling
+$ memdemo eager
+memdemo: eager heap of 256 KiB at 0x0000000000005000
+usertrap(): unexpected scause 0xf pid=8
+            sepc=0x8a stval=0x55000
+usertrap(): unexpected scause 0xf pid=9
+            sepc=0x8a stval=0x44000
+PASS memory eager
+$ pipedemo small
+write_bytes=1024 writer_elapsed_ticks=5 consumer_delay_ticks=5
+wraparound_bytes=12416 zero_read=0 broken_reader=-1
+PASS pipe
+$ appenddemo baseline
+two independent writers produced "bbbbcccc" (8 bytes)
+4 writers x 40 records x 32 bytes -> file has 1280 bytes
+PASS baseline
+$ appenddemo plain
+two independent writers produced "bbbbcccc" (8 bytes)
+PASS plain
+$

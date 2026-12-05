@@ -1,0 +1,11 @@
+{
+  "command": "usertests -q",
+  "cpus": 3,
+  "ram": "128M",
+  "flags": "-DLAB_QUANTUM=4 -DLAB_LAZY_HEAP=1 -DLAB_PIPE_SIZE=2048 -DLAB_APPEND=1",
+  "timeout_seconds": 5,
+  "passed": false,
+  "status": "timed_out_before_first_test",
+  "console": "combined-usertests-timeout.txt",
+  "reason": "The unchanged countfree() helper grows the heap without touching it, so lazy reservation does not measure free physical pages."
+}

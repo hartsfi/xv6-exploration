@@ -1,0 +1,20 @@
+Historical upstream regression attempt: all four features enabled, 3 CPUs, 128 MiB RAM.
+Command in xv6: usertests -q
+Runner deadline: 600 seconds
+Host command exit status: 1 (RuntimeError caused by timeout).
+This is a failed compatibility check, not a passing regression.
+
+The same run first passed all three trials of all six demonstration configurations and the baseline upstream quick suite. The combined upstream suite then remained at its startup countfree() probe until the deadline. The original tests were not changed.
+
+Partial QEMU console included in the runner's actual timeout exception:
+
+xv6 kernel is booting
+
+hart 1 starting
+hart 2 starting
+init: starting sh
+$ usertests -q
+usertests starting
+
+Runner exception:
+RuntimeError: xv6 did not return to the shell prompt

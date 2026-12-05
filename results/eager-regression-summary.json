@@ -1,0 +1,488 @@
+{
+  "ram": "128M",
+  "comparison_cpus": 1,
+  "source_sha256": {
+    "Makefile": "4671553ae464fa91c872a36bc31e292e61e292d99592b54563fd12b13e725619",
+    "kernel/bio.c": "6b8e5acdf03b05ca87f9b991eab680b4fb189b4e6f3f178ba6dc8b201b5bc88a",
+    "kernel/buf.h": "4945c3dd607f1cec7c7691bdfcd42f5fc3cb6313b3e023e4a04d74d045686d19",
+    "kernel/console.c": "12b0e23ebf8249596a5ff8b59e1c0cac99473b2e2aab58e64991ca2f6777a18f",
+    "kernel/defs.h": "b19557cd23cb12d3726707a6d927680b2a1a61c69410865a33d1ab96cc62349d",
+    "kernel/elf.h": "e755d66ef1e59c236df89cb189b646e970cd5074adb8abaf9a2e2c8417f5c258",
+    "kernel/entry.S": "b8d14de948a818d59ae77052f71cdb0d53b3deccca2b405cbdb748bff84e3c50",
+    "kernel/exec.c": "429b3292feba80d44ab7e28119750506292cbae6e35dc1bd3ac87232d57d998e",
+    "kernel/fcntl.h": "8eca10fe48ade1268376b5642929150835facb295ede3f501038cf8260222cd3",
+    "kernel/file.c": "d7d807103a3a85b63e3cf9153b4dd915e93becd5756fe321506dfb5f460b6e56",
+    "kernel/file.h": "f8e2905d170cf4f22c57d677e054f0d899d56dfd40510a0fe38c6aefce47819c",
+    "kernel/fs.c": "54a22144721032c4a994c07ffd3f5e23263a661037d88dc2cbea33bcd2eb7e14",
+    "kernel/fs.h": "9f3c653a0b650d44a2f3a1f5d604e34cfd1bac5672100bd6a7cabd3c387be2d6",
+    "kernel/kalloc.c": "84c0abd945d3aed3816844576e8a45eec659451c271b013469317dd7e027b411",
+    "kernel/kernel.ld": "62a2ca4201d170b8e89bc70ffa826f80433b07a9ab0ffddae2b20d1393508539",
+    "kernel/kernelvec.S": "8504054f0a76ebbff9756bd388a375d79210488754c575359e60508851db8948",
+    "kernel/lab.h": "817d416d6980a0caa806ff2b6662194650577d4ba29aa192b9a40fd88a0d5ca4",
+    "kernel/log.c": "39ab389f09798d42cc4d3118442b9706bf56ffd8f5d11cc8b23ac73a016d929d",
+    "kernel/main.c": "5c5ec35eefcce878ac795c51a4007c91cf39c26d2b09ca5d2329262e0eca6b3c",
+    "kernel/memlayout.h": "0adb671b174ab09e819d060501de6a5a6af7c325e11f2f31b690d1e86d4200c2",
+    "kernel/param.h": "e36ca7ec4984611bcdd779e34473c3e6fbf848371de557bdefbeeef6524b7009",
+    "kernel/pipe.c": "1b178b2f5795bcdab32a36a12e0cdda96346c1a9cd421375bf643f85844edcec",
+    "kernel/plic.c": "8d1fd9de424e32a3e0125a32092274af36e6aeffb1345bb8e28ed35efe26f539",
+    "kernel/printk.c": "22bc7ed8efebddcd94ae6ca3b264af691f0b858a5482fe8d6b7e93278701558e",
+    "kernel/proc.c": "fe4286e2a520e2e1390f38b462d08ba7a1c0d1b5417cd761bcb0a72ee81af863",
+    "kernel/proc.h": "d04ed8c2aa20334119ae67b53ee130a749aa74f27da08c614b334758b660e14e",
+    "kernel/riscv.h": "5fac4b1cef3c7db9239ebe6e7bdb05fc9d1872b711cc4a813bfcfeb34ecebc2e",
+    "kernel/sleeplock.c": "35e7156e4e511292af86ee0bd0595b7ba9eefa03a1a8a63b47da3cd47916982a",
+    "kernel/sleeplock.h": "29c22dbbf25febcef8ae4f5f29275d48c29fabc280bc6a1dcc3fe6e3f4263fdb",
+    "kernel/spinlock.c": "c3ecf191d645015f984ceb542587f50fe2b0ec13918467f52a5b4a5fbbed2d82",
+    "kernel/spinlock.h": "cc78ede71b6e071bd771e7ca6aa448f17ce8a20bb408562e4c3be58613b6a634",
+    "kernel/start.c": "44188af2d08697dfa4bd1c894aff5dd7125bf5adf03e3a9553b662fefdc97a73",
+    "kernel/stat.h": "adbfa7ed291433bc4d3d8e0f8c2473834d63833bbd995cf53ea6470d50180534",
+    "kernel/string.c": "6862351804ecee9145225256d1c2ab46b715a92dc0ee424b005faaada78e61d8",
+    "kernel/swtch.S": "a84898f5207a8126e207b90826c7e1091ec1db956358cf37098213fa991341db",
+    "kernel/syscall.c": "0d707977e06d89fefc9883fc5bc85761052201ffd730196333729b52e975766e",
+    "kernel/syscall.h": "27ac788180dc74162d36f98c93927a8ee947ebb6bd861c8d74e6cbcc98b0127c",
+    "kernel/sysfile.c": "7415c43e20d571cde8e9d2cc11185567e90ce51198fa27e97e6f500440b16bb1",
+    "kernel/syslab.c": "3f3aefb2f61e4df43893ed8307c9adf940f8e46ce51b0ec38a69cf8935767c48",
+    "kernel/sysproc.c": "45cd50709fb29bd0952dc8db442f68677857464e321d6440b2cbd564a075a30e",
+    "kernel/trampoline.S": "c565b52d7296408016bfab3c977cd160ae6276eebca5b5fae88046c14bac6959",
+    "kernel/trap.c": "23694c6cfdcab38070ca2cda30b0247931f8ccff1793e6b337000f5b7445fe29",
+    "kernel/types.h": "66a559faef66ab2564b79b38fa8cb8ce237da643a242852095f4159c67d065e2",
+    "kernel/uart.c": "dee0c9d4174780f21941e486780ca6437ba88ae6a1015824f4335557e3ab17bc",
+    "kernel/virtio.h": "b53c641f90abb43dabda67346b27e8c68bb308e60587aa6a8a290cab1f086553",
+    "kernel/virtio_disk.c": "cfa8c87289f5fe5cf9e6494f1e056d490f502b0f48aef1940d53843edd20d7a6",
+    "kernel/vm.c": "325d40ea7a2e13cc24b57feb0cbc30c308e1b75ba1d2996fb04ad1188a5aa6a6",
+    "kernel/vm.h": "3e3594d1316fd65a723362caa84136649888dfde7cf00b802d16b516a011f5b7",
+    "mkfs/mkfs.c": "f8d63a8272a3b1b9b5886b5517da64b0ac9455567c0594ae1caecb2128dda5cd",
+    "tests/compare.py": "90256be9e986c3caf6af4e9eff50f7dc0538cdd94c237806397d460e8d8c8c72",
+    "tests/run.py": "d39b751c4a2b5c42695482b41027c059be93c5f9fd5b75bf14f895345fd63278",
+    "tests/test_runner.py": "b061e33da9164fb897d121d4d74c4c54c6c20e36d38a97d3a0e126643bf8004d",
+    "user/appenddemo.c": "0c19aab33d6e02765d5bf2cb114d7b02f49a7f3c79a2cca1013714229506f1d2",
+    "user/cat.c": "6d3d3ed6aecfe96215cfcc7ca279333f005d87ec3cc9eadfb5d02f4f474c6884",
+    "user/dorphan.c": "bed04a570b787a6f95ac63d3c08e8692b0172e46025b644709147cd7f67baf31",
+    "user/echo.c": "90dd4be4fd6b2f3579c59637676635edf5de4505e90e8da538a158f0f2eeeca8",
+    "user/forktest.c": "06c5a0f1c07ba4a2785cc78152bb58f75e078c6b40d4e019e934945edb2fbae6",
+    "user/forphan.c": "0a3c31837b516cc35bee3b773688ac08e30d2d5eef70e10e0fb729dcd3eac5f4",
+    "user/grep.c": "ba7324c21c42134f6f1e3e9118cc7e4b16b1ea0648ba9ac8cba115e52775a3e9",
+    "user/grind.c": "4dd9f27def61714df741b837d235e5b4b04e1ee19fba1ad7ad0cfe64a0579cad",
+    "user/init.c": "2bf06e8a02db8d144c702a351590a7ab32252048b4b36ed003414cf17c330b88",
+    "user/kill.c": "f3b97388ed13e7f155e0a6c51ead59d84138df5dd6ddebd0316e47f1e0930b86",
+    "user/ln.c": "f8a026d5b8e122fc4381d716dae2c11fdb290c5eb0bdb9a701a6638c33376b04",
+    "user/logstress.c": "9b1246d6dadf53e30c10eed7c2467b822f8b84c34ae716c84f8be43452cbcdee",
+    "user/ls.c": "317bca83fa713e03d07bc795ddd234676d998718e1a68110a7b419aef72ee65e",
+    "user/memdemo.c": "be24a66adb8398e1d961770085088b53cefcae411b8b2a4ceddce3c0f862a91f",
+    "user/mkdir.c": "5e8e611a47b91e420d0235b6888a35c64bc48662da01d9992eb1364115e5a4c9",
+    "user/pipedemo.c": "0a4fc0cebae3fd81bf6122682e0941d8df25f8167d93fae98e1b6897e2e22cb4",
+    "user/printf.c": "bdfc2ab1d3cf07f826eb12a3fd5ec7635f16ee7465b2462b725443319e2dea16",
+    "user/rm.c": "2267865dd1bd8ee2282df76a1d173c92105b2b8627fb2b278a70c4f330772bff",
+    "user/schedemo.c": "7300501fffe8391beac7185af2ec4da0e2dfd6c4ef7f9beb7690d8f720e346f0",
+    "user/sh.c": "2411c60afba23a85195ee89783bc896d087ba7d7af9c4196b59333017e08757f",
+    "user/stressfs.c": "97eca143a2274382d5f656d4ca2c420b6ca2327e2566ed6f1dc4b50375ab41e2",
+    "user/sync.c": "deacff6d6fa76c37e16491b48239cc0250e1ad28e53a8028bf83d9b8a6321fca",
+    "user/ulib.c": "3da11ac3e58669d91c77e150f09196acc8c3d1802110f2b62d83d11d0e852b09",
+    "user/umalloc.c": "229df7d8749d18025650429543d7feaa0ee9652467330106e856a8390c645586",
+    "user/user.h": "bd136632926f098aed9690c838a9834dd78c15434207e307a7bb474e9c99eb64",
+    "user/user.ld": "7a8d86dd343c5d23a0cb15859296ab5b395b1f6cd9cb4121c961ca8c064b3f2b",
+    "user/usertests.c": "413e12126986b0d79a727069bae44375b5ed39baeadbfd790a539ed5ae7e3e4b",
+    "user/usys.S": "eff2477822b57203ec633c550e5298fd6169ae6b91f5712a68cff3962eba153c",
+    "user/usys.pl": "2320cbedf7106ad57326dfa74525af93fe9756fe58ce545477140e88f2f3b424",
+    "user/wc.c": "634b92e22cb2c2e0a92c0f5ecf790ce879bfb2d1b24fb773710420797b62ccf3",
+    "user/zombie.c": "527f0f5c47a3c70c4087d28662224becd3decce90df55f71f963aa430789f33f"
+  },
+  "versions": {
+    "riscv64-linux-gnu-gcc": "riscv64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+    "qemu-system-riscv64": "QEMU emulator version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.20)",
+    "make": "GNU Make 4.3",
+    "python3": "Python 3.12.3"
+  },
+  "runs": [
+    {
+      "case": "baseline",
+      "trial": 1,
+      "cpus": 1,
+      "flags": "",
+      "console": "baseline-1.txt",
+      "workers": [
+        {
+          "worker": 0,
+          "cpu_ticks": 12,
+          "timer_preemptions": 12
+        },
+        {
+          "worker": 1,
+          "cpu_ticks": 12,
+          "timer_preemptions": 12
+        }
+      ],
+      "pipe_writer_ticks": 5
+    },
+    {
+      "case": "baseline",
+      "trial": 2,
+      "cpus": 1,
+      "flags": "",
+      "console": "baseline-2.txt",
+      "workers": [
+        {
+          "worker": 0,
+          "cpu_ticks": 12,
+          "timer_preemptions": 12
+        },
+        {
+          "worker": 1,
+          "cpu_ticks": 12,
+          "timer_preemptions": 12
+        }
+      ],
+      "pipe_writer_ticks": 5
+    },
+    {
+      "case": "baseline",
+      "trial": 3,
+      "cpus": 1,
+      "flags": "",
+      "console": "baseline-3.txt",
+      "workers": [
+        {
+          "worker": 0,
+          "cpu_ticks": 12,
+          "timer_preemptions": 12
+        },
+        {
+          "worker": 1,
+          "cpu_ticks": 12,
+          "timer_preemptions": 12
+        }
+      ],
+      "pipe_writer_ticks": 5
+    },
+    {
+      "case": "scheduling",
+      "trial": 1,
+      "cpus": 1,
+      "flags": "-DLAB_QUANTUM=4",
+      "console": "scheduling-1.txt",
+      "workers": [
+        {
+          "worker": 0,
+          "cpu_ticks": 12,
+          "timer_preemptions": 3
+        },
+        {
+          "worker": 1,
+          "cpu_ticks": 12,
+          "timer_preemptions": 3
+        }
+      ],
+      "pipe_writer_ticks": 5
+    },
+    {
+      "case": "scheduling",
+      "trial": 2,
+      "cpus": 1,
+      "flags": "-DLAB_QUANTUM=4",
+      "console": "scheduling-2.txt",
+      "workers": [
+        {
+          "worker": 0,
+          "cpu_ticks": 12,
+          "timer_preemptions": 3
+        },
+        {
+          "worker": 1,
+          "cpu_ticks": 12,
+          "timer_preemptions": 3
+        }
+      ],
+      "pipe_writer_ticks": 5
+    },
+    {
+      "case": "scheduling",
+      "trial": 3,
+      "cpus": 1,
+      "flags": "-DLAB_QUANTUM=4",
+      "console": "scheduling-3.txt",
+      "workers": [
+        {
+          "worker": 0,
+          "cpu_ticks": 12,
+          "timer_preemptions": 3
+        },
+        {
+          "worker": 1,
+          "cpu_ticks": 12,
+          "timer_preemptions": 3
+        }
+      ],
+      "pipe_writer_ticks": 5
+    },
+    {
+      "case": "memory",
+      "trial": 1,
+      "cpus": 1,
+      "flags": "-DLAB_LAZY_HEAP=1",
+      "console": "memory-1.txt",
+      "workers": [
+        {
+          "worker": 0,
+          "cpu_ticks": 12,
+          "timer_preemptions": 12
+        },
+        {
+          "worker": 1,
+          "cpu_ticks": 12,
+          "timer_preemptions": 12
+        }
+      ],
+      "pipe_writer_ticks": 5
+    },
+    {
+      "case": "memory",
+      "trial": 2,
+      "cpus": 1,
+      "flags": "-DLAB_LAZY_HEAP=1",
+      "console": "memory-2.txt",
+      "workers": [
+        {
+          "worker": 0,
+          "cpu_ticks": 12,
+          "timer_preemptions": 12
+        },
+        {
+          "worker": 1,
+          "cpu_ticks": 12,
+          "timer_preemptions": 12
+        }
+      ],
+      "pipe_writer_ticks": 5
+    },
+    {
+      "case": "memory",
+      "trial": 3,
+      "cpus": 1,
+      "flags": "-DLAB_LAZY_HEAP=1",
+      "console": "memory-3.txt",
+      "workers": [
+        {
+          "worker": 0,
+          "cpu_ticks": 12,
+          "timer_preemptions": 12
+        },
+        {
+          "worker": 1,
+          "cpu_ticks": 12,
+          "timer_preemptions": 12
+        }
+      ],
+      "pipe_writer_ticks": 5
+    },
+    {
+      "case": "pipe",
+      "trial": 1,
+      "cpus": 1,
+      "flags": "-DLAB_PIPE_SIZE=2048",
+      "console": "pipe-1.txt",
+      "workers": [
+        {
+          "worker": 0,
+          "cpu_ticks": 12,
+          "timer_preemptions": 12
+        },
+        {
+          "worker": 1,
+          "cpu_ticks": 12,
+          "timer_preemptions": 12
+        }
+      ],
+      "pipe_writer_ticks": 0
+    },
+    {
+      "case": "pipe",
+      "trial": 2,
+      "cpus": 1,
+      "flags": "-DLAB_PIPE_SIZE=2048",
+      "console": "pipe-2.txt",
+      "workers": [
+        {
+          "worker": 0,
+          "cpu_ticks": 12,
+          "timer_preemptions": 12
+        },
+        {
+          "worker": 1,
+          "cpu_ticks": 12,
+          "timer_preemptions": 12
+        }
+      ],
+      "pipe_writer_ticks": 0
+    },
+    {
+      "case": "pipe",
+      "trial": 3,
+      "cpus": 1,
+      "flags": "-DLAB_PIPE_SIZE=2048",
+      "console": "pipe-3.txt",
+      "workers": [
+        {
+          "worker": 0,
+          "cpu_ticks": 12,
+          "timer_preemptions": 12
+        },
+        {
+          "worker": 1,
+          "cpu_ticks": 12,
+          "timer_preemptions": 12
+        }
+      ],
+      "pipe_writer_ticks": 0
+    },
+    {
+      "case": "append",
+      "trial": 1,
+      "cpus": 1,
+      "flags": "-DLAB_APPEND=1",
+      "console": "append-1.txt",
+      "workers": [
+        {
+          "worker": 0,
+          "cpu_ticks": 12,
+          "timer_preemptions": 12
+        },
+        {
+          "worker": 1,
+          "cpu_ticks": 12,
+          "timer_preemptions": 12
+        }
+      ],
+      "pipe_writer_ticks": 5
+    },
+    {
+      "case": "append",
+      "trial": 2,
+      "cpus": 1,
+      "flags": "-DLAB_APPEND=1",
+      "console": "append-2.txt",
+      "workers": [
+        {
+          "worker": 0,
+          "cpu_ticks": 12,
+          "timer_preemptions": 12
+        },
+        {
+          "worker": 1,
+          "cpu_ticks": 12,
+          "timer_preemptions": 12
+        }
+      ],
+      "pipe_writer_ticks": 5
+    },
+    {
+      "case": "append",
+      "trial": 3,
+      "cpus": 1,
+      "flags": "-DLAB_APPEND=1",
+      "console": "append-3.txt",
+      "workers": [
+        {
+          "worker": 0,
+          "cpu_ticks": 12,
+          "timer_preemptions": 12
+        },
+        {
+          "worker": 1,
+          "cpu_ticks": 12,
+          "timer_preemptions": 12
+        }
+      ],
+      "pipe_writer_ticks": 5
+    },
+    {
+      "case": "combined",
+      "trial": 1,
+      "cpus": 1,
+      "flags": "-DLAB_QUANTUM=4 -DLAB_LAZY_HEAP=1 -DLAB_PIPE_SIZE=2048 -DLAB_APPEND=1",
+      "console": "combined-1.txt",
+      "workers": [
+        {
+          "worker": 0,
+          "cpu_ticks": 12,
+          "timer_preemptions": 3
+        },
+        {
+          "worker": 1,
+          "cpu_ticks": 12,
+          "timer_preemptions": 3
+        }
+      ],
+      "pipe_writer_ticks": 0
+    },
+    {
+      "case": "combined",
+      "trial": 2,
+      "cpus": 1,
+      "flags": "-DLAB_QUANTUM=4 -DLAB_LAZY_HEAP=1 -DLAB_PIPE_SIZE=2048 -DLAB_APPEND=1",
+      "console": "combined-2.txt",
+      "workers": [
+        {
+          "worker": 0,
+          "cpu_ticks": 12,
+          "timer_preemptions": 3
+        },
+        {
+          "worker": 1,
+          "cpu_ticks": 12,
+          "timer_preemptions": 3
+        }
+      ],
+      "pipe_writer_ticks": 0
+    },
+    {
+      "case": "combined",
+      "trial": 3,
+      "cpus": 1,
+      "flags": "-DLAB_QUANTUM=4 -DLAB_LAZY_HEAP=1 -DLAB_PIPE_SIZE=2048 -DLAB_APPEND=1",
+      "console": "combined-3.txt",
+      "workers": [
+        {
+          "worker": 0,
+          "cpu_ticks": 12,
+          "timer_preemptions": 3
+        },
+        {
+          "worker": 1,
+          "cpu_ticks": 12,
+          "timer_preemptions": 3
+        }
+      ],
+      "pipe_writer_ticks": 0
+    }
+  ],
+  "regressions": [
+    {
+      "case": "baseline",
+      "command": "usertests -q",
+      "cpus": 3,
+      "passed": true,
+      "console": "baseline-usertests.txt"
+    },
+    {
+      "case": "eager-features",
+      "command": "usertests -q",
+      "flags": "-DLAB_QUANTUM=4 -DLAB_PIPE_SIZE=2048 -DLAB_APPEND=1",
+      "cpus": 3,
+      "passed": true,
+      "console": "eager-features-usertests.txt"
+    }
+  ],
+  "known_behavior_change": {
+    "case": "combined",
+    "command": "usertests -q",
+    "reason": "The unchanged countfree() helper reserves pages without touching them and assumes eager physical allocation. It is not a physical-memory probe under the lazy policy.",
+    "source": "user/usertests.c:3520",
+    "observed_timeout_console": "combined-usertests-timeout.txt"
+  },
+  "complete": true,
+  "comparisons_complete": true,
+  "multicore_smoke": {
+    "cpus": 3,
+    "console": "combined-3cpu.txt",
+    "passed": true
+  }
+}

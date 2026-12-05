@@ -1,0 +1,30 @@
+
+xv6 kernel is booting
+
+hart 1 starting
+hart 2 starting
+init: starting sh
+$ schedemo 4
+worker=0 cpu_ticks=12 timer_preemptions=3 expected_quantum=4
+worker=1 cpu_ticks=12 timer_preemptions=3 expected_quantum=4
+PASS scheduling
+$ memdemo lazy
+memdemo: lazy heap of 163840 KiB at 0x0000000000005000
+usertrap(): unexpected scause 0xf pid=8
+            sepc=0x8a stval=0xa015000
+usertrap(): unexpected scause 0xf pid=9
+            sepc=0x8a stval=0xa004000
+PASS memory lazy
+$ pipedemo large
+write_bytes=1024 writer_elapsed_ticks=0 consumer_delay_ticks=5
+wraparound_bytes=12416 zero_read=0 broken_reader=-1
+PASS pipe
+$ appenddemo append
+two independent writers produced "aaaabbbbcccc" (12 bytes)
+after plain + append writes: "XXaabbbbccccdd"
+4 writers x 40 records x 32 bytes -> file has 5120 bytes
+PASS append
+$ appenddemo plain
+two independent writers produced "bbbbcccc" (8 bytes)
+PASS plain
+$
