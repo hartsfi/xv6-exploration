@@ -6,6 +6,7 @@
 #include "spinlock.h"
 #include "proc.h"
 #include "vm.h"
+#include "lab.h"
 
 uint64
 sys_exit(void)
@@ -47,6 +48,12 @@ sys_sbrk(void)
   argint(1, &t);
   addr = myproc()->sz;
 
+#if LAB_LAZY_HEAP
+  // Lab: make every heap growth lazy. The ordinary sbrk() wrapper
+  // always passes SBRK_EAGER, so the flag is ignored for growth;
+  // shrinking still frees pages right away.
+  t = SBRK_LAZY;
+#endif
   if (t == SBRK_EAGER || n < 0) {
     if (growproc(n) < 0) {
       return -1;
