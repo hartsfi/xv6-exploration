@@ -101,4 +101,7 @@ struct proc {
   struct file *ofile[NOFILE];  // Open files
   struct inode *cwd;           // Current directory
   char name[16];               // Process name (debugging)
+  uint slice_ticks;            // Timer ticks since the latest dispatch
+  uint cpu_ticks;              // Timer interrupts while this process ran
+  uint timer_preemptions;      // Times its timer slice expired
 };

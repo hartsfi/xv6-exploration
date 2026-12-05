@@ -124,6 +124,9 @@ allocproc(void)
 found:
   p->pid = allocpid();
   p->state = USED;
+  p->slice_ticks = 0;
+  p->cpu_ticks = 0;
+  p->timer_preemptions = 0;
 
   // Allocate a trapframe page.
   if ((p->trapframe = (struct trapframe *)kalloc()) == 0) {
@@ -449,6 +452,7 @@ scheduler(void)
         // to release its lock and then reacquire it
         // before jumping back to us.
         p->state = RUNNING;
+        p->slice_ticks = 0;
         c->proc = p;
         swtch(&c->context, &p->context);
 
@@ -494,6 +498,16 @@ sched(void)
   intena = mycpu()->intena;
   swtch(&p->context, &mycpu()->context);
   mycpu()->intena = intena;
+}
+
+// Count timer preemptions without changing the baseline one-tick policy.
+void
+timer_tick(void)
+{
+  struct proc *p = myproc();
+  p->cpu_ticks++;
+  p->timer_preemptions++;
+  yield();
 }
 
 // Give up the CPU for one scheduling round.
