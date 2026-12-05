@@ -8,7 +8,7 @@ import threading
 import time
 
 
-def run(commands, timeout=120, cpus=1):
+def run(commands, timeout=120, cpus=1, output=None):
     command = ["qemu-system-riscv64", "-machine", "virt", "-bios", "none",
                "-kernel", "kernel/kernel", "-m", "128M", "-smp", str(cpus),
                "-nographic", "-monitor", "none",
@@ -62,6 +62,10 @@ def run(commands, timeout=120, cpus=1):
         except subprocess.TimeoutExpired:
             process.kill()
             process.wait(timeout=5)
+        if output is not None:
+            output = Path(output)
+            output.parent.mkdir(parents=True, exist_ok=True)
+            output.write_text(transcript.decode(errors="replace").replace("\r", ""))
 
 
 if __name__ == "__main__":
@@ -72,11 +76,8 @@ if __name__ == "__main__":
     parser.add_argument("--output", type=Path)
     parser.add_argument("--expect", action="append", default=[])
     args = parser.parse_args()
-    text = run(args.commands, args.timeout, args.cpus)
+    text = run(args.commands, args.timeout, args.cpus, args.output)
     print(text, end="")
-    if args.output:
-        args.output.parent.mkdir(parents=True, exist_ok=True)
-        args.output.write_text(text)
     for expected in args.expect:
         if expected not in text:
             raise SystemExit("Missing expected result: " + expected)

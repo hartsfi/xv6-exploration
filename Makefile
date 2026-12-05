@@ -82,7 +82,7 @@ CFLAGS += -fno-builtin-printf -fno-builtin-fprintf -fno-builtin-vprintf
 CFLAGS += -I.
 
 # Use LABFLAGS='' for original kernel behavior. Clean before changing flags.
-LABFLAGS ?=
+LABFLAGS ?= -DLAB_QUANTUM=4 -DLAB_LAZY_HEAP=1 -DLAB_PIPE_SIZE=2048 -DLAB_APPEND=1
 CFLAGS += $(LABFLAGS)
 CFLAGS += $(shell $(CC) -fno-stack-protector -E -x c /dev/null >/dev/null 2>&1 && echo -fno-stack-protector)
 
