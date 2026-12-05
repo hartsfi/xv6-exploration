@@ -5,6 +5,7 @@
 #include "spinlock.h"
 #include "proc.h"
 #include "defs.h"
+#include "lab.h"
 
 struct cpu cpus[NCPU];
 
@@ -500,14 +501,17 @@ sched(void)
   mycpu()->intena = intena;
 }
 
-// Count timer preemptions without changing the baseline one-tick policy.
+// A timer still fires every tick. Only preempt when this slice expires.
 void
 timer_tick(void)
 {
   struct proc *p = myproc();
   p->cpu_ticks++;
-  p->timer_preemptions++;
-  yield();
+  p->slice_ticks++;
+  if (p->slice_ticks >= LAB_QUANTUM) {
+    p->timer_preemptions++;
+    yield();
+  }
 }
 
 // Give up the CPU for one scheduling round.
