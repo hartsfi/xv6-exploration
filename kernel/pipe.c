@@ -7,8 +7,12 @@
 #include "fs.h"
 #include "sleeplock.h"
 #include "file.h"
+#include "lab.h"
 
-#define PIPESIZE 512
+#define PIPESIZE LAB_PIPE_SIZE
+#if PIPESIZE < 1
+#error "LAB_PIPE_SIZE must be positive"
+#endif
 
 struct pipe {
   struct spinlock lock;
@@ -18,6 +22,9 @@ struct pipe {
   int readopen;  // read fd is still open
   int writeopen; // write fd is still open
 };
+
+// pipealloc() allocates exactly one page, including the lock and counters.
+_Static_assert(sizeof(struct pipe) <= PGSIZE, "pipe must fit in one page");
 
 int
 pipealloc(struct file **f0, struct file **f1)
